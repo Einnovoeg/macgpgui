@@ -1,4 +1,4 @@
-# Cross-platform requirements for Global Platform GUI
+# Cross-platform requirements for macGPGUI
 # For Windows with Python 3.9, use: pip install -r requirements-win.txt
 #
 # Platform markers:

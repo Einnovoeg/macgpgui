@@ -1,5 +1,5 @@
 @echo off
-REM Build Windows executable for GlobalPlatform GUI
+REM Build Windows executable for macGPGUI
 REM
 REM REQUIREMENTS:
 REM   - Python 3.9 (PyQt5 has compatibility issues with Python 3.10+)
@@ -7,7 +7,7 @@ REM   - pip install -r requirements-win.txt
 REM
 setlocal enabledelayedexpansion
 
-echo === Building GlobalPlatform GUI for Windows ===
+echo === Building macGPGUI for Windows ===
 
 REM Get script directory and project root
 set "SCRIPT_DIR=%~dp0"

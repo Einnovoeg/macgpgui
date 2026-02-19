@@ -1,11 +1,19 @@
 # -*- mode: python ; coding: utf-8 -*-
-# macOS PyInstaller spec file for GlobalPlatform GUI
+# macOS PyInstaller spec file for macGPGUI
 # Creates a .app bundle for macOS distribution
 
 import sys
 from pathlib import Path
+import importlib.util
 
 block_cipher = None
+
+
+def _module_exists(name: str) -> bool:
+    try:
+        return importlib.util.find_spec(name) is not None
+    except Exception:
+        return False
 
 # Collect all src modules
 src_imports = [
@@ -42,9 +50,9 @@ a = Analysis(
         ('plugins', 'plugins'),              # YAML plugin definitions
         ('favicon.ico', '.'),                # Fallback icon
     ],
-    hiddenimports=[
+    hiddenimports=(
+        [
         'ndef',
-        'ndeflib',
         'babel',
         'babel.numbers',
         'main',
@@ -56,7 +64,6 @@ a = Analysis(
         'keyring',
         'keyring.backends',
         'keyring.backends.macOS',
-        'keyring.backends.OS_X',
         'gnupg',
         'markdown',
         'chardet',
@@ -65,7 +72,17 @@ a = Analysis(
         'PyQt5.QtCore',
         'PyQt5.QtGui',
         'PyQt5.QtWidgets',
-    ] + src_imports,
+    ]
+        + [
+            name
+            for name in [
+                'ndeflib',
+                'keyring.backends.OS_X',
+            ]
+            if _module_exists(name)
+        ]
+        + src_imports
+    ),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -112,15 +129,15 @@ coll = COLLECT(
 
 app = BUNDLE(
     coll,
-    name='GlobalPlatform GUI.app',
+    name='macGPGUI.app',
     icon='build_scripts/macos/gp_gui.icns',  # macOS icon (create from favicon.ico)
-    bundle_identifier='com.globalplatform.gui',
+    bundle_identifier='com.macgpgui.app',
     info_plist={
-        'CFBundleName': 'GlobalPlatform GUI',
-        'CFBundleDisplayName': 'GlobalPlatform GUI',
+        'CFBundleName': 'macGPGUI',
+        'CFBundleDisplayName': 'macGPGUI',
         'CFBundleVersion': '1.0.0',
         'CFBundleShortVersionString': '1.0.0',
-        'CFBundleIdentifier': 'com.globalplatform.gui',
+        'CFBundleIdentifier': 'com.macgpgui.app',
         'CFBundlePackageType': 'APPL',
         'CFBundleSignature': 'GPGUI',
         'LSMinimumSystemVersion': '10.13.0',

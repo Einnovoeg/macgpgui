@@ -1,4 +1,4 @@
-# GlobalPlatform GUI - Cross-platform build system
+# macGPGUI - Cross-platform build system
 # Usage:
 #   make linux          - Build Linux AppImage
 #   make linux-signed   - Build Linux AppImage with GPG signature
@@ -12,7 +12,7 @@
 #
 # Signing options (set via environment):
 #   GPG_KEY           - GPG key ID for signing (e.g., GPG_KEY=4F08C3EF8040B5C7)
-#   CODESIGN_IDENTITY - macOS Developer ID (e.g., "Developer ID Application: Name (TEAMID)")
+#   CODESIGN_IDENTITY - macOS Developer ID (e.g., "Developer ID Application: <name> (<team-id>)")
 #   SIGNTOOL_CERT     - Windows certificate path
 #   SIGNTOOL_PASSWORD - Windows certificate password
 
@@ -35,7 +35,7 @@ endif
 all: $(PLATFORM)
 
 help:
-	@echo "GlobalPlatform GUI Build System"
+	@echo "macGPGUI Build System"
 	@echo ""
 	@echo "Build Targets:"
 	@echo "  make linux        - Build Linux AppImage"
@@ -105,7 +105,7 @@ clean:
 # Run tests
 test:
 	@echo "Running tests..."
-	python -m pytest tests/ -v
+	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 QT_QPA_PLATFORM=offscreen python3 -m pytest --rootdir=. -c /dev/null tests/ -v
 
 # Install development dependencies
 dev:

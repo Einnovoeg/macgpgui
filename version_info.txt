@@ -14,11 +14,11 @@ VSVersionInfo(
       [
       StringTable(
         '040904B0',
-        [StringStruct('CompanyName', 'Dangerous Things'),
-        StringStruct('FileDescription', 'A tool for working with smart cards using Global Platform Pro'),
+        [StringStruct('CompanyName', 'macGPGUI Contributors'),
+        StringStruct('FileDescription', 'A tool for working with smart cards using GlobalPlatformPro'),
         StringStruct('InternalName', 'gp_gui'),
         StringStruct('OriginalFilename', 'gp_gui.exe'),
-        StringStruct('ProductName', 'Global Platform GUI'),
+        StringStruct('ProductName', 'macGPGUI'),
         StringStruct('ProductVersion', '0.5.0')])
       ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])

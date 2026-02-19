@@ -1,12 +1,12 @@
 #!/bin/bash
-# Build macOS .app bundle for GlobalPlatform GUI
+# Build macOS .app bundle for macGPGUI
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 BUILD_DIR="$PROJECT_ROOT/dist"
 
-echo "=== Building GlobalPlatform GUI for macOS ==="
+echo "=== Building macGPGUI for macOS ==="
 echo "Project root: $PROJECT_ROOT"
 
 # Ensure we're in project root
@@ -27,22 +27,22 @@ fi
 
 # Clean previous builds
 echo "Cleaning previous builds..."
-rm -rf "$BUILD_DIR/gp_gui" "$BUILD_DIR/GlobalPlatform GUI.app"
+rm -rf "$BUILD_DIR/gp_gui" "$BUILD_DIR/macGPGUI.app"
 
 # Run PyInstaller
 echo "Running PyInstaller..."
 pyinstaller --clean --noconfirm macos.spec
 
-APP_BUNDLE="$BUILD_DIR/GlobalPlatform GUI.app"
-DMG_PATH="$BUILD_DIR/GlobalPlatformGUI.dmg"
+APP_BUNDLE="$BUILD_DIR/macGPGUI.app"
+DMG_PATH="$BUILD_DIR/macGPGUI.dmg"
 
 # ============================================
 # macOS Code Signing (Optional - requires Apple Developer ID)
 # ============================================
-# To enable: export CODESIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)"
-# To enable notarization: export NOTARIZE_APPLE_ID="your@email.com"
-#                         export NOTARIZE_PASSWORD="app-specific-password"
-#                         export NOTARIZE_TEAM_ID="TEAMID"
+# To enable: export CODESIGN_IDENTITY="Developer ID Application: <name> (<team-id>)"
+# To enable notarization: export NOTARIZE_APPLE_ID="<apple-id@example.com>"
+#                         export NOTARIZE_PASSWORD="<app-specific-password>"
+#                         export NOTARIZE_TEAM_ID="<team-id>"
 
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
 NOTARIZE_APPLE_ID="${NOTARIZE_APPLE_ID:-}"
@@ -85,14 +85,14 @@ if [ -n "$CODESIGN_IDENTITY" ]; then
 else
     echo ""
     echo "Note: Skipping macOS code signing (CODESIGN_IDENTITY not set)"
-    echo "To sign, export CODESIGN_IDENTITY=\"Developer ID Application: Your Name (TEAMID)\""
+    echo "To sign, export CODESIGN_IDENTITY=\"Developer ID Application: <name> (<team-id>)\""
 fi
 
 # Create DMG
 echo ""
 echo "=== Creating DMG ==="
 rm -f "$DMG_PATH"
-hdiutil create -volname "GlobalPlatform GUI" -srcfolder "$APP_BUNDLE" -ov -format UDZO "$DMG_PATH"
+hdiutil create -volname "macGPGUI" -srcfolder "$APP_BUNDLE" -ov -format UDZO "$DMG_PATH"
 
 # Sign DMG if identity provided
 if [ -n "$CODESIGN_IDENTITY" ]; then

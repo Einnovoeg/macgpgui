@@ -453,7 +453,7 @@ class NFCHandlerThread(QThread):
 
     def make_title_bar_string(self) -> str:
         """Build the title bar string with current card info."""
-        base = "GlobalPlatform GUI"
+        base = "macGPGUI"
 
         if not self.selected_reader_name:
             return base

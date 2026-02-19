@@ -46,21 +46,21 @@ def get_app_data_dir() -> Path:
     """
     Get the application data directory for storing config and secure storage.
 
-    - Windows: %APPDATA%/GlobalPlatformGUI
-    - macOS: ~/Library/Application Support/GlobalPlatformGUI
-    - Linux: ~/.local/share/GlobalPlatformGUI
+    - Windows: %APPDATA%/macGPGUI
+    - macOS: ~/Library/Application Support/macGPGUI
+    - Linux: ~/.local/share/macGPGUI
     """
     if os.name == "nt":
         # Windows
         base = os.environ.get("APPDATA", os.path.expanduser("~"))
-        app_dir = Path(base) / "GlobalPlatformGUI"
+        app_dir = Path(base) / "macGPGUI"
     elif sys.platform == "darwin":
         # macOS
-        app_dir = Path.home() / "Library" / "Application Support" / "GlobalPlatformGUI"
+        app_dir = Path.home() / "Library" / "Application Support" / "macGPGUI"
     else:
         # Linux/Unix
         xdg_data = os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))
-        app_dir = Path(xdg_data) / "GlobalPlatformGUI"
+        app_dir = Path(xdg_data) / "macGPGUI"
 
     # Ensure directory exists
     app_dir.mkdir(parents=True, exist_ok=True)

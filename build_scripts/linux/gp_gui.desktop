@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=GlobalPlatform GUI
+Name=macGPGUI
 Comment=Manage GlobalPlatform JavaCard applets
 Exec=gp_gui
 Icon=gp_gui

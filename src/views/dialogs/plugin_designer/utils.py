@@ -230,7 +230,7 @@ def fetch_github_repo_info(owner: str, repo: str) -> dict:
     try:
         req = urllib.request.Request(api_url)
         req.add_header('Accept', 'application/vnd.github.v3+json')
-        req.add_header('User-Agent', 'GlobalPlatformGUI')
+        req.add_header('User-Agent', 'macGPGUI')
 
         with urllib.request.urlopen(req, timeout=10) as response:
             repo_data = json.loads(response.read().decode())
@@ -281,7 +281,7 @@ def fetch_github_release_assets(
     try:
         req = urllib.request.Request(api_url)
         req.add_header('Accept', 'application/vnd.github.v3+json')
-        req.add_header('User-Agent', 'GlobalPlatformGUI')
+        req.add_header('User-Agent', 'macGPGUI')
 
         with urllib.request.urlopen(req, timeout=10) as response:
             release_data = json.loads(response.read().decode())
@@ -351,7 +351,7 @@ def download_file(url: str, dest_dir: str = None) -> Optional[str]:
         dest_path = os.path.join(dest_dir, filename)
 
         req = urllib.request.Request(url)
-        req.add_header('User-Agent', 'GlobalPlatformGUI')
+        req.add_header('User-Agent', 'macGPGUI')
 
         with urllib.request.urlopen(req, timeout=30) as response:
             with open(dest_path, 'wb') as f:
@@ -590,7 +590,7 @@ def fetch_github_plugin_definition(owner: str, repo: str, branch: str = "") -> l
             api_url = f"https://api.github.com/repos/{owner}/{repo}"
             req = urllib.request.Request(api_url)
             req.add_header('Accept', 'application/vnd.github.v3+json')
-            req.add_header('User-Agent', 'GlobalPlatformGUI')
+            req.add_header('User-Agent', 'macGPGUI')
 
             with urllib.request.urlopen(req, timeout=10) as response:
                 repo_data = json.loads(response.read().decode())
@@ -603,7 +603,7 @@ def fetch_github_plugin_definition(owner: str, repo: str, branch: str = "") -> l
         try:
             raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{filename}"
             req = urllib.request.Request(raw_url)
-            req.add_header('User-Agent', 'GlobalPlatformGUI')
+            req.add_header('User-Agent', 'macGPGUI')
 
             with urllib.request.urlopen(req, timeout=10) as response:
                 content = response.read().decode('utf-8')
@@ -652,7 +652,7 @@ def fetch_github_release_plugin_definition(owner: str, repo: str, tag: str = "")
     try:
         req = urllib.request.Request(api_url)
         req.add_header('Accept', 'application/vnd.github.v3+json')
-        req.add_header('User-Agent', 'GlobalPlatformGUI')
+        req.add_header('User-Agent', 'macGPGUI')
 
         with urllib.request.urlopen(req, timeout=10) as response:
             release_data = json.loads(response.read().decode())
@@ -669,7 +669,7 @@ def fetch_github_release_plugin_definition(owner: str, repo: str, tag: str = "")
                     try:
                         # Download and parse
                         req = urllib.request.Request(download_url)
-                        req.add_header('User-Agent', 'GlobalPlatformGUI')
+                        req.add_header('User-Agent', 'macGPGUI')
 
                         with urllib.request.urlopen(req, timeout=30) as response:
                             content = response.read().decode('utf-8')

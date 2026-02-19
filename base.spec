@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Base PyInstaller spec file for GlobalPlatform GUI
+# Base PyInstaller spec file for macGPGUI
 # Auto-detects platform and builds appropriately
 # For production builds, use: linux.spec, windows.spec, or macos.spec
 

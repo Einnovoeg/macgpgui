@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Windows PyInstaller spec file for GlobalPlatform GUI
+# Windows PyInstaller spec file for macGPGUI
 # Creates a single executable for Windows distribution
 
 import sys

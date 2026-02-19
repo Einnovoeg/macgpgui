@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Linux PyInstaller spec file for GlobalPlatform GUI
+# Linux PyInstaller spec file for macGPGUI
 # Creates a one-folder distribution suitable for AppImage packaging
 
 import sys

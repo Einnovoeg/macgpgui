@@ -1,250 +1,64 @@
-# Global Platform GUI
+# macGPGUI
 
-A cross-platform GUI wrapper for [Global Platform Pro](https://github.com/martinpaljak/GlobalPlatformPro) by [Martin Paljak](https://github.com/martinpaljak), geared towards the [flexSecure](https://dngr.us/flexsecure).
+macGPGUI is a cross-platform desktop app for managing JavaCard applets through [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro).
 
-Tons of credit go to [@Stargate01](https://github.com/stargate01), [@GrimEcho](https://forum.dangerousthings.com/u/grimecho/summary), and [@pilgrimsmaster](https://forum.dangerousthings.com/u/pilgrimsmaster/summary).
+## Highlights
 
-Looking for more information? Check out the [flexSecure repo docs](https://github.com/DangerousThings/flexsecure-applets/tree/master/docs).
+- Smart card reader detection and card inspection
+- Install, uninstall, and manage CAP applets
+- YAML plugin system with visual plugin designer
+- Secure storage for card keys
+- Backup and restore for encrypted key storage
 
-> [!CAUTION]
-> Disclaimer: Use at your own risk. I'm not liable for bricked chips.<br />
-> DO NOT USE ON APEX DEVICES--THE DEVICE WILL BE BRICKED!
-> <br />
-> <br />
-> Now that we got that over. The risk is no greater than using Global Platform Pro.
-> During every call to gp, this app checks its config to see if the smart card
-> scanned: A, has been scanned before, and B, has a default key. If either condition
-> is false, it bails. However, if you give it an incorrect key, it will send it. Enough
-> consecutive, incorrect key entries will brick your device.
+## Project Links
 
-> [!NOTE]
-> If you do accidentally enter an invalid key, entering the correct key will reset
-> the counter.
+- Repository: [github.com/einnovoeg/macgpgui](https://github.com/einnovoeg/macgpgui)
+- Buy Me a Coffee: [buymeacoffee.com/einnovoeg](https://buymeacoffee.com/einnovoeg)
 
-## Features
+## Credits and License
 
-- Supports non-default master keys
-- Supports changing master keys
-- Can store keys securely--or not
-- Decodes AIDs to names of flexSecure apps
-- Displays descriptions of apps (where provided)
-- Reports available memory (if app is installed)
-- Installs the latest version of an app
-- Can uninstall apps
-- **YAML Plugin System** - Create custom plugins with a visual designer
-  - Define applet sources (GitHub releases, HTTP, local files)
-  - Custom actions and workflows
-  - Parameter collection with validation
-  - **Auto-discovery**: Repos with `gp-plugin.yaml` are automatically detected
-- Supports NDEF Installation
-  - Container Size
-  - Permissions
-  - Initial Record (Text and URI)
-- **Secure Storage Backup & Restore**
-  - Export encrypted backups with password or GPG encryption
-  - Import backups with conflict resolution
-  - Change encryption method (System Keyring or GPG)
+This project depends on and integrates other open-source software. Distribution and usage must comply with all applicable upstream licenses.
 
-<img src="card_detected.png" width=350 /><br />
-
-<img src="smartpgp_installed.png" width=350 /><br />
-
-<img src="smartpgp_manage.png" width=350 /><br />
-
-<img src="openndef_manage.png" width=350 /><br />
-
-<img src="settings_plugins_edit.png" width=350 />
+- This repository license: see `LICENSE.md`
+- Third-party license and attribution notes: `docs/LICENSE_INFORMATION.md`
+- Core upstream tool: [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro) by Martin Paljak
 
 ## Quick Start
 
-### Binary
+### Requirements
 
-Check the [latest release](https://github.com/DangerousThings/global-platform-gui/releases) for pre-built binaries:
-- **Linux**: AppImage
-- **Windows**: Portable executable
-- **macOS**: DMG with signed app bundle
+- Python 3.9+ (Linux/macOS)
+- Python 3.9 (Windows; PyQt5 wheel compatibility)
+- Java runtime (for `gp.jar`)
 
-### From Source
-
-Requirements:
-- **Python 3.9+** (Linux/macOS)
-- **Python 3.9 only** (Windows) - PyQt5 wheels for Windows require Python 3.9
-- Java (for GlobalPlatformPro)
-
-> [!IMPORTANT]
-> **Windows users**: You must use Python 3.9 and `requirements-win.txt`. The main `requirements.txt` contains Linux-only packages (SecretStorage, jeepney) that will fail to install on Windows.
+### Run from Source
 
 ```bash
-# Clone the repository
-git clone https://github.com/DangerousThings/global-platform-gui.git
-cd global-platform-gui
-
-# Create virtual environment
+git clone https://github.com/einnovoeg/macgpgui.git
+cd macgpgui
 python -m venv venv
-
-# Activate virtual environment
-source venv/bin/activate        # Linux/macOS
-venv\Scripts\activate           # Windows
-
-# Install dependencies
-pip install -r requirements.txt          # Linux/macOS
-pip install -r requirements-win.txt      # Windows (Python 3.9)
-
-# Run
+source venv/bin/activate          # Linux/macOS
+venv\Scripts\activate             # Windows
+pip install -r requirements.txt   # Linux/macOS
+pip install -r requirements-win.txt  # Windows
 python main.py
 ```
 
-## Building
-
-A Makefile is provided for building on all platforms:
+## Build
 
 ```bash
-# Show all build options
 make help
-
-# Build for current platform
-make all
-
-# Platform-specific builds
-make linux          # Linux AppImage
-make linux-signed   # Linux AppImage with GPG signature
-make macos          # macOS .app bundle + DMG
-make macos-signed   # macOS with GPG signature
-make windows        # Windows executable (requires Python 3.9)
+make macos
+make linux
+make windows
 ```
 
-### Signing
+## Documentation
 
-Builds can be signed for distribution:
+- User Guide: `docs/USER_GUIDE.md`
+- Wiki: `docs/WIKI.md`
+- Plugin architecture plan: `docs/YAML_PLUGIN_SYSTEM_PLAN.md`
 
-```bash
-# GPG signing (all platforms, works with hardware tokens)
-GPG_KEY=your-key-id make linux-signed
+## Security Note
 
-# macOS code signing + notarization
-CODESIGN_IDENTITY="Developer ID Application: Name (TEAMID)" make macos-signed
-
-# Windows Authenticode (run on Windows)
-set SIGNTOOL_CERT=path\to\cert.pfx
-set SIGNTOOL_PASSWORD=password
-build_scripts\windows\build_windows.bat
-```
-
-### Development
-
-```bash
-# Install dev dependencies
-make dev
-
-# Run tests
-make test
-
-# Format code
-make format
-
-# Check code style
-make lint
-```
-
-## For CAP File Providers
-
-If you host JavaCard applets (CAP files), you can provide a plugin definition that users can automatically import. Add a `gp-plugin.yaml` file to your repository root:
-
-```yaml
-schema_version: "1.0"
-
-plugin:
-  name: my-applet
-  description: Description of what the applet does
-  version: "1.0.0"
-  author: Your Name
-
-applet:
-  source:
-    type: github_release
-    owner: your-username
-    repo: your-repo
-    asset_pattern: "*.cap"  # Pattern to match CAP files in releases
-
-  metadata:
-    aid: D276000085304A434F9001  # Package AID
-    storage_required: 10000      # Bytes required
-
-# Optional: Custom installation UI
-install_ui:
-  fields:
-    - id: pin
-      label: "Initial PIN"
-      type: text
-      validation:
-        pattern: "^[0-9]{4,8}$"
-        message: "PIN must be 4-8 digits"
-
-# Optional: Management actions for installed applet
-management_ui:
-  actions:
-    - id: change_pin
-      label: "Change PIN"
-      type: apdu_sequence
-      apdu:
-        - "00 20 00 82 {old_pin}"
-        - "00 24 00 82 {new_pin}"
-```
-
-When users point Global Platform GUI at your repository, it will detect the plugin definition and offer to import it automatically.
-
-**Supported locations:**
-- `gp-plugin.yaml` or `.gp-plugin.yaml` in repo root
-- `*.gp-plugin.yaml` in GitHub release assets
-
-## Secure Storage
-
-Global Platform GUI stores card keys securely using AES-256-GCM encryption. Keys are protected using either your system's keyring or a GPG key.
-
-### Encryption Methods
-
-- **System Keyring** (recommended): Uses your operating system's credential manager (GNOME Keyring, macOS Keychain, Windows Credential Manager)
-- **GPG**: Uses a GPG key for encryption, allowing hardware token integration (YubiKey, etc.)
-
-### Backup & Restore
-
-You can create encrypted backups of your stored keys from **Settings → Storage → Backup & Restore**:
-
-**Export Backup:**
-1. Click "Export Backup..."
-2. Choose encryption method:
-   - **Password**: Encrypt with a password you choose (PBKDF2-SHA256 with 600,000 iterations)
-   - **GPG Key**: Encrypt with a GPG public key
-3. Choose save location (`.gpbackup` file)
-
-**Import Backup:**
-1. Click "Import Backup..."
-2. Select the backup file
-3. Enter password (if password-protected) or confirm GPG decryption
-4. Resolve any conflicts (keep existing, use backup, or skip)
-
-### Changing Encryption Method
-
-To switch between System Keyring and GPG encryption:
-
-1. Go to **Settings → Storage**
-2. Click "Change Encryption Method..."
-3. Select the new method and configure (GPG key ID if needed)
-4. Confirm the change
-
-> [!NOTE]
-> Changing the encryption method re-encrypts all stored data. Make sure you have a backup first.
-
-## Known Issues
-
-- No real validation for URI record creation
-
-## Roadmap
-
-- [ ] App version display in detail pane
-- [ ] Encrypted NDEF records
-- [ ] Multiple NDEF records
-- [ ] MIME records
-- [ ] Status.im support
-- [ ] CAP file caching
-- [x] Export/backup of app config and secure storage
+Changing smart-card keys can permanently lock cards when done incorrectly. Use known-good keys and validate operations carefully.

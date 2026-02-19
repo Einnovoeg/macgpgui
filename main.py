@@ -14,7 +14,7 @@ import time
 import gnupg
 
 import markdown
-from PyQt5.QtGui import QIcon, QFont, QFontMetrics
+from PyQt5.QtGui import QIcon, QFont, QFontMetrics, QDesktopServices
 
 from src.utils.colors import Colors
 
@@ -43,7 +43,7 @@ from PyQt5.QtWidgets import (
     QDialogButtonBox,
     QSizePolicy,
 )
-from PyQt5.QtCore import QTimer, Qt, QSize, QEvent
+from PyQt5.QtCore import QTimer, Qt, QSize, QEvent, QUrl
 import sip
 from cryptography.exceptions import InvalidTag
 
@@ -291,7 +291,8 @@ except ImportError:
 
 WIDTH_HEIGHT = [800, 600]
 
-APP_TITLE = "GlobalPlatform GUI"
+APP_TITLE = "macGPGUI"
+APP_SUPPORT_URL = "https://buymeacoffee.com/einnovoeg"
 
 """
     [dict[str, bool]] known_keys:
@@ -411,7 +412,7 @@ class GPManagerApp(QMainWindow):
         self.nfc_thread = None
         self.secure_storage = None
         self.secure_storage_instance = SecureStorage(
-            DATA_FILE, service_name="GlobalPlatformGUI"
+            DATA_FILE, service_name="macGPGUI"
         )
 
         self.secure_storage_dialog = None
@@ -492,6 +493,14 @@ class GPManagerApp(QMainWindow):
         self._no_readers_action = QAction("No readers found", self)
         self._no_readers_action.setEnabled(False)
         self.readers_menu.addAction(self._no_readers_action)
+
+        help_menu = self.menu_bar.addMenu("Help")
+        about_action = QAction("About macGPGUI", self)
+        about_action.triggered.connect(self.show_about_dialog)
+        support_action = QAction("Support Development", self)
+        support_action.triggered.connect(self.open_support_page)
+        help_menu.addAction(about_action)
+        help_menu.addAction(support_action)
 
         self.config = self.load_config()
         self.write_config()
@@ -1174,13 +1183,32 @@ class GPManagerApp(QMainWindow):
     def on_f1_pressed(self, event):
         """Show help dialog."""
         help_text = (
-            "GlobalPlatform GUI - Smart Card Manager\n\n"
+            "macGPGUI - Smart Card Manager\n\n"
             "Keyboard Shortcuts:\n"
             "  F1 - Show this help\n"
             "  F4 - Force refresh plugins\n\n"
-            "For more info, visit the project repository."
+            f"Support development: {APP_SUPPORT_URL}"
         )
         QMessageBox.information(self, "Help", help_text)
+
+    def show_about_dialog(self):
+        """Show app information and upstream attribution."""
+        about_text = (
+            "macGPGUI\n\n"
+            "Cross-platform smart card manager for GlobalPlatform operations.\n\n"
+            "Uses GlobalPlatformPro by Martin Paljak.\n"
+            f"Support development: {APP_SUPPORT_URL}"
+        )
+        QMessageBox.information(self, "About macGPGUI", about_text)
+
+    def open_support_page(self):
+        """Open support page in default browser."""
+        if not QDesktopServices.openUrl(QUrl(APP_SUPPORT_URL)):
+            QMessageBox.warning(
+                self,
+                "Open Link Failed",
+                f"Could not open support link: {APP_SUPPORT_URL}",
+            )
 
     def on_f4_pressed(self, event):
         """

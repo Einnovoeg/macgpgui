@@ -1,13 +1,13 @@
 #!/bin/bash
-# Build Linux AppImage for GlobalPlatform GUI
+# Build Linux AppImage for macGPGUI
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 BUILD_DIR="$PROJECT_ROOT/dist"
-APPDIR="$BUILD_DIR/GlobalPlatformGUI.AppDir"
+APPDIR="$BUILD_DIR/macGPGUI.AppDir"
 
-echo "=== Building GlobalPlatform GUI AppImage ==="
+echo "=== Building macGPGUI AppImage ==="
 echo "Project root: $PROJECT_ROOT"
 
 # Ensure we're in project root
@@ -74,7 +74,7 @@ chmod +x "$APPDIR/AppRun"
 
 # Build AppImage
 echo "Building AppImage..."
-APPIMAGE_PATH="$BUILD_DIR/GlobalPlatformGUI-x86_64.AppImage"
+APPIMAGE_PATH="$BUILD_DIR/macGPGUI-x86_64.AppImage"
 ARCH=x86_64 "$APPIMAGETOOL" "$APPDIR" "$APPIMAGE_PATH"
 
 # GPG Signing (optional - requires GPG key)
